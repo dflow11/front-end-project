@@ -1,7 +1,20 @@
-# Movie App
+# Movie App: React + TMDB
 
 A React application that lets users discover popular movies, search for their favorite films, and create a personalized favorites list. The app uses The Movie Database (TMDB) API to fetch movie data and provides a responsive interface to view them.
 
+**Contents:** [Features](#features) · [How It Works](#how-it-works) · [Setup](#setup-instructions) · [What I Learned](#what-i-learned)
+
+```mermaid
+flowchart LR
+    U[User] --> N[Navbar + React Router]
+    N --> H[Home page]
+    N --> F[Favorites page]
+    H -->|popular + search requests| T[(TMDB API)]
+    T -->|movie data| C[MovieCard grid]
+    C -->|add / remove favorite| L[(localStorage)]
+    L --> F
+```
+*How data moves through the app: the Home page pulls movies from TMDB, and favorites are saved in the browser's localStorage so they're still there after a refresh.*
 ## Features
 
 - Browse popular movies
@@ -9,6 +22,9 @@ A React application that lets users discover popular movies, search for their fa
 - Add/remove movies to favorites
 - Responsive design
 - Persistent favorites using localStorage
+
+<img width="2499" height="1241" alt="front page" src="https://github.com/user-attachments/assets/df9588e9-4649-45c1-83b6-b8c947d2f88a" />
+*Home page: popular movies pulled from the TMDB API, with a search bar up top and a heart on each card to save it to Favorites.*
 
 ## Setup Instructions
 
@@ -86,6 +102,9 @@ The application is built using:
 4. **Navigation (`/src/components/navbar.jsx`)**
    - Provides navigation between pages
    - Responsive design with smooth transitions
+
+## What I Learned
+- States in React are a big deal, and understanding when they should change was a big part of this project.
 
 ## Contributing
 
